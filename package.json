@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "opencode",
+  "description": "AI-powered development tool",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "cd packages/opencode && npx tsx --conditions=browser ./src/index.ts",
+    "typecheck": "npx turbo typecheck",
+    "prepare": "husky",
+    "random": "echo 'Random script'",
+    "hello": "echo 'Hello World!'",
+    "test": "echo 'do not run tests from root' && exit 1"
+  },
+  "workspaces": [
+    "packages/*",
+    "packages/console/*",
+    "packages/sdk/js",
+    "packages/slack"
+  ],
+  "devDependencies": {
+    "@actions/artifact": "5.0.1",
+    "husky": "9.1.7",
+    "prettier": "3.6.2",
+    "sst": "3.17.23",
+    "tsx": "4.19.2",
+    "turbo": "2.5.6"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.933.0",
+    "@opencode-ai/plugin": "*",
+    "@opencode-ai/script": "*",
+    "@opencode-ai/sdk": "*",
+    "@standard-community/standard-json": "^0.3.5",
+    "@standard-community/standard-openapi": "^0.2.9",
+    "quansync": "^1.0.0",
+    "typescript": "5.8.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anomalyco/opencode"
+  },
+  "license": "MIT",
+  "prettier": {
+    "semi": false,
+    "printWidth": 120
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "protobufjs",
+    "tree-sitter",
+    "tree-sitter-bash",
+    "web-tree-sitter"
+  ],
+  "overrides": {
+    "@types/node": "22.13.9"
+  },
+  "patchedDependencies": {
+    "ghostty-web@0.3.0": "patches/ghostty-web@0.3.0.patch"
+  }
+}
